@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP JavaScript - UICI IF 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #fff;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #a8d5e2 0%, #b8c9e8 100%);
+            color: #2c3e50;
+            padding: 20px;
+        }
+
+        .sidebar-header-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 18px;
+            background-image: url('data:image/png;base64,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');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .sidebar-content {
+            padding: 20px 0;
+        }
+
+        .module {
+            margin-bottom: 8px;
+        }
+
+        .module-header {
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #5a7fa0;
+            transition: background 0.2s;
+        }
+
+        .module-header:hover {
+            background: #f8f9fa;
+        }
+
+        .module-toggle {
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .module.open .module-toggle {
+            transform: rotate(90deg);
+        }
+
+        .module-title-text {
+            flex: 1;
+        }
+
+        .module-description {
+            font-size: 12px;
+            color: #666;
+            font-weight: 400;
+            padding: 0 20px 8px 48px;
+        }
+
+        .module-meta {
+            font-size: 12px;
+            color: #999;
+            padding: 0 20px 12px 48px;
+        }
+
+        .lesson-list {
+            display: none;
+        }
+
+        .module.open .lesson-list {
+            display: block;
+        }
+
+        .lesson-item {
+            padding: 10px 20px 10px 48px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .lesson-item:hover {
+            background: #f8f9fa;
+        }
+
+        .lesson-item.active {
+            background: #e8f4f8;
+            border-left-color: #5a7fa0;
+        }
+
+        .lesson-title {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .lesson-item.active .lesson-title {
+            color: #5a7fa0;
+            font-weight: 500;
+        }
+
+        .lesson-duration {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .content-header {
+            background: #fff;
+            padding: 20px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .lesson-badge {
+            display: inline-block;
+            color: #5a7fa0;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .content-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .content-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .content-meta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0;
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 0 40px;
+        }
+
+        .tab {
+            padding: 16px 24px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: #333;
+        }
+
+        .tab.active {
+            color: #5a7fa0;
+            border-bottom-color: #5a7fa0;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Code Playground */
+        .playground-section {
+            margin-bottom: 30px;
+        }
+
+        .playground-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .playground-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .code-examples {
+            margin-bottom: 24px;
+        }
+
+        .code-examples-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .example-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .example-btn {
+            padding: 8px 16px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .example-btn:hover {
+            border-color: #5a7fa0;
+            color: #5a7fa0;
+        }
+
+        .editor-section {
+            margin-bottom: 20px;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .editor-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .editor-action-btn {
+            padding: 6px 12px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .editor-action-btn:hover {
+            border-color: #5a7fa0;
+            color: #5a7fa0;
+        }
+
+        .code-editor {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #d4d4d4;
+            overflow-x: auto;
+            overflow-y: auto;
+            min-height: 300px;
+            max-height: 500px;
+            border: 1px solid #e0e0e0;
+            width: 100%;
+            resize: vertical;
+            white-space: pre;
+            word-wrap: normal;
+        }
+
+        .code-editor:focus {
+            outline: 2px solid #5a7fa0;
+            outline-offset: 2px;
+        }
+
+        .run-button {
+            padding: 12px 24px;
+            background: #22c55e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .run-button:hover {
+            background: #16a34a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+        }
+
+        .run-button:active {
+            transform: translateY(0);
+        }
+
+        .console-section {
+            margin-top: 20px;
+        }
+
+        .console-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .console-output {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #999;
+            min-height: 120px;
+            max-height: 300px;
+            border: 1px solid #e0e0e0;
+            overflow-x: auto;
+            overflow-y: auto;
+            width: 100%;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .console-empty {
+            font-style: italic;
+        }
+
+        .console-line {
+            color: #d4d4d4;
+            margin-bottom: 4px;
+        }
+
+        .console-error {
+            color: #f87171;
+        }
+
+        /* Footer Badge */
+        .footer-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-badge-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Hamburger Menu Button */
+        .hamburger {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 200;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 44px;
+            height: 44px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: #333;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 90;
+        }
+
+        /* Syntax Highlighting */
+        .code-comment { color: #6a9955; }
+        .code-keyword { color: #569cd6; }
+        .code-string { color: #ce9178; }
+        .code-function { color: #dcdcaa; }
+        .code-number { color: #b5cea8; }
+        .code-this { color: #569cd6; }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .content-header {
+                padding: 20px 30px;
+            }
+
+            .tabs {
+                padding: 0 30px;
+            }
+
+            .tab-content {
+                padding: 30px;
+            }
+
+            .content-title {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                top: 0;
+                height: 100vh;
+                z-index: 100;
+                transition: left 0.3s ease;
+                box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .main-content {
+                width: 100%;
+            }
+
+            .content-header {
+                padding: 15px 20px;
+            }
+
+            .content-title {
+                font-size: 24px;
+            }
+
+            .tabs {
+                padding: 0 20px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .tabs::-webkit-scrollbar {
+                display: none;
+            }
+
+            .tab {
+                padding: 14px 16px;
+                font-size: 13px;
+                display: inline-block;
+            }
+
+            .tab-content {
+                padding: 20px;
+            }
+
+            .playground-title {
+                font-size: 18px;
+            }
+
+            .playground-description {
+                font-size: 13px;
+            }
+
+            .example-buttons {
+                gap: 6px;
+            }
+
+            .example-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .code-editor {
+                padding: 15px;
+                font-size: 12px;
+                min-height: 250px;
+                max-height: 400px;
+                width: 100%;
+            }
+
+            .editor-label,
+            .console-label {
+                font-size: 13px;
+            }
+
+            .editor-action-btn {
+                padding: 5px 10px;
+                font-size: 12px;
+            }
+
+            .run-button {
+                width: 100%;
+                justify-content: center;
+                padding: 14px 24px;
+            }
+
+            .console-output {
+                padding: 15px;
+                font-size: 12px;
+                min-height: 100px;
+                max-height: 250px;
+                width: 100%;
+            }
+
+            .footer-badge {
+                bottom: 15px;
+                right: 15px;
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content-title {
+                font-size: 20px;
+            }
+
+            .content-meta {
+                font-size: 12px;
+            }
+
+            .example-btn {
+                width: 100%;
+            }
+
+            .editor-actions {
+                flex-direction: column;
+                gap: 6px;
+                width: 100%;
+            }
+
+            .editor-action-btn {
+                width: 100%;
+            }
+
+            .code-editor {
+                font-size: 11px;
+                padding: 12px;
+                min-height: 200px;
+            }
+
+            .console-output {
+                font-size: 11px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hamburger Menu Button -->
+    <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-header-icon"></div>
+            <div class="sidebar-title">OOP JavaScript - UICI</div>
+            <div class="sidebar-subtitle">Belajar Langsung</div>
+        </div>
+
+        <div class="sidebar-content">
+            <!-- Modul JavaScript Dasar -->
+            <div class="module">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <span class="module-toggle">›</span>
+                    <span class="module-title-text">Javascript</span>
+                </div>
+                <div class="module-description">
+                    <strong>Dasar-Dasar JavaScript</strong><br>
+                    Pelajari fundamental JavaScript sebelum masuk ke OOP
+                </div>
+                <div class="module-meta">8 pelajaran</div>
+                <div class="lesson-list">
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 1<br>Variabel dan Tipe Data</div>
+                        <div class="lesson-duration">12 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 2<br>Operator dan Expresi</div>
+                        <div class="lesson-duration">10 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 3<br>Kondisi (If/Else/Switch)</div>
+                        <div class="lesson-duration">15 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 4<br>Perulangan (Loop)</div>
+                        <div class="lesson-duration">15 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 5<br>Fungsi (Function)</div>
+                        <div class="lesson-duration">18 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 6<br>Array dan Manipulasi Data</div>
+                        <div class="lesson-duration">20 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 7<br>Object Literal</div>
+                        <div class="lesson-duration">15 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 8<br>Arrow Function & ES6</div>
+                        <div class="lesson-duration">12 menit</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modul 1 -->
+            <div class="module open">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <span class="module-toggle">›</span>
+                    <span class="module-title-text">Modul 1</span>
+                </div>
+                <div class="module-description">
+                    <strong>Pengenalan Object-Oriented Programming</strong><br>
+                    Memahami konsep dasar OOP dan mengapa penting dalam JavaScript
+                </div>
+                <div class="module-meta">2 pelajaran</div>
+                <div class="lesson-list">
+                    <div class="lesson-item active">
+                        <div class="lesson-title">Pelajaran 1<br>Apa itu OOP?</div>
+                        <div class="lesson-duration">10 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 2<br>Prinsip-Prinsip OOP</div>
+                        <div class="lesson-duration">15 menit</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modul 2 -->
+            <div class="module">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <span class="module-toggle">›</span>
+                    <span class="module-title-text">Modul 2</span>
+                </div>
+                <div class="module-description">
+                    <strong>Class dan Object</strong><br>
+                    Mempelajari cara membuat dan menggunakan class dan object di JavaScript
+                </div>
+                <div class="module-meta">3 pelajaran</div>
+                <div class="lesson-list">
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 1<br>Membuat Class</div>
+                        <div class="lesson-duration">15 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 2<br>Constructor dan Properties</div>
+                        <div class="lesson-duration">18 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 3<br>Methods dan This</div>
+                        <div class="lesson-duration">20 menit</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modul 3 -->
+            <div class="module">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <span class="module-toggle">›</span>
+                    <span class="module-title-text">Modul 3</span>
+                </div>
+                <div class="module-description">
+                    <strong>Inheritance (Pewarisan)</strong><br>
+                    Memahami konsep inheritance dan cara mengimplementasikannya
+                </div>
+                <div class="module-meta">3 pelajaran</div>
+                <div class="lesson-list">
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 1<br>Extends dan Super</div>
+                        <div class="lesson-duration">18 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 2<br>Method Overriding</div>
+                        <div class="lesson-duration">15 menit</div>
+                    </div>
+                    <div class="lesson-item">
+                        <div class="lesson-title">Pelajaran 3<br>Prototype Chain</div>
+                        <div class="lesson-duration">20 menit</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Content Header -->
+        <div class="content-header">
+            <div class="lesson-badge">Pelajaran 1</div>
+            <h1 class="content-title">Apa itu OOP?</h1>
+            <div class="content-meta">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>10 menit</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab(0)">Materi</div>
+            <div class="tab" onclick="switchTab(1)">Coba Kode</div>
+        </div>
+
+        <!-- Tab Content: Materi -->
+        <div class="tab-content active">
+            <div style="max-width: 800px;">
+                <h2 style="font-size: 24px; margin-bottom: 16px;" id="lessonMaterialTitle">Apa itu Object-Oriented Programming?</h2>
+                <div id="lessonMaterialContent">
+                    <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                        Object-Oriented Programming (OOP) adalah paradigma pemrograman yang mengorganisir kode berdasarkan objek. 
+                        Objek adalah entitas yang memiliki properti (data) dan method (fungsi). OOP membantu membuat kode yang 
+                        lebih terstruktur, mudah dipahami, dan dapat digunakan kembali.
+                    </p>
+                    <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Mengapa OOP Penting?</h3>
+                    <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                        OOP memberikan beberapa keuntungan dalam pengembangan software:
+                    </p>
+                    <ul style="line-height: 1.8; color: #666; margin-left: 24px; margin-bottom: 20px;">
+                        <li style="margin-bottom: 8px;"><strong>Reusability:</strong> Kode dapat digunakan kembali melalui inheritance</li>
+                        <li style="margin-bottom: 8px;"><strong>Modularity:</strong> Program dipecah menjadi objek-objek kecil yang independen</li>
+                        <li style="margin-bottom: 8px;"><strong>Maintainability:</strong> Lebih mudah untuk menemukan dan memperbaiki bug</li>
+                        <li style="margin-bottom: 8px;"><strong>Scalability:</strong> Mudah untuk menambahkan fitur baru</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Coba Kode -->
+        <div class="tab-content active">
+            <div class="playground-section">
+                <h2 class="playground-title">Code Playground</h2>
+                <p class="playground-description">
+                    Coba tulis dan jalankan kode JavaScript Anda sendiri! Eksperimen dengan konsep OOP yang telah Anda pelajari.
+                </p>
+
+                <div class="code-examples">
+                    <div class="code-examples-title">Contoh Kode:</div>
+                    <div class="example-buttons">
+                        <button class="example-btn" onclick="loadExample('basic')">Class & Object Dasar</button>
+                        <button class="example-btn" onclick="loadExample('inheritance')">Inheritance (Pewarisan)</button>
+                        <button class="example-btn" onclick="loadExample('encapsulation')">Encapsulation (Private Fields)</button>
+                        <button class="example-btn" onclick="loadExample('polymorphism')">Polymorphism</button>
+                        <button class="example-btn" onclick="loadExample('static')">Static Methods</button>
+                    </div>
+                </div>
+
+                <div class="editor-section">
+                    <div class="editor-header">
+                        <div class="editor-label">Editor Kode:</div>
+                        <div class="editor-actions">
+                            <button class="editor-action-btn" onclick="copyCode()">
+                                📋 Salin
+                            </button>
+                            <button class="editor-action-btn" onclick="resetCode()">
+                                ↻ Reset
+                            </button>
+                        </div>
+                    </div>
+                    <textarea class="code-editor" id="codeEditor" spellcheck="false">// Selamat datang di Code Playground!
+// Tulis kode JavaScript Anda di sini dan klik "Jalankan Kode"
+
+// Contoh: Membuat class sederhana
+class Mobil {
+    constructor(merek, warna) {
+        this.merek = merek;
+        this.warna = warna;
+        this.kecepatan = 0;
+    }
+
+    gas() {
+        this.kecepatan += 10;
+        console.log(`${this.merek} melaju dengan kecepatan ${this.kecepatan} km/jam`);
+    }
+}
+
+const mobilSaya = new Mobil("Toyota", "Merah");
+mobilSaya.gas();
+mobilSaya.gas();</textarea>
+                </div>
+
+                <button class="run-button" onclick="runCode()">
+                    ▶ Jalankan Kode
+                </button>
+
+                <div class="console-section">
+                    <div class="console-label">Console Output:</div>
+                    <div class="console-output" id="consoleOutput">
+                        <div class="console-empty">Tidak ada output. Jalankan kode untuk melihat hasilnya...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        // Lesson Content Data
+        const lessonData = {
+            'javascript-1': {
+                badge: 'Javascript - Pelajaran 1',
+                title: 'Variabel dan Tipe Data',
+                duration: '12 menit',
+                material: {
+                    title: 'Variabel dan Tipe Data di JavaScript',
+                    content: `
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                            Variabel adalah wadah untuk menyimpan data. Di JavaScript, kita bisa mendeklarasikan variabel dengan 3 cara: <code>var</code>, <code>let</code>, dan <code>const</code>.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Let dan Const (ES6+)</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            <strong>let</strong> - Untuk variabel yang nilainya bisa berubah<br>
+                            <strong>const</strong> - Untuk variabel yang nilainya tetap (konstanta)
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Tipe Data Primitif</h3>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 24px; margin-bottom: 20px;">
+                            <li style="margin-bottom: 8px;"><strong>String:</strong> Teks, contoh: "Halo"</li>
+                            <li style="margin-bottom: 8px;"><strong>Number:</strong> Angka, contoh: 42, 3.14</li>
+                            <li style="margin-bottom: 8px;"><strong>Boolean:</strong> true atau false</li>
+                            <li style="margin-bottom: 8px;"><strong>Undefined:</strong> Variabel yang belum diberi nilai</li>
+                            <li style="margin-bottom: 8px;"><strong>Null:</strong> Tidak ada nilai (dengan sengaja)</li>
+                        </ul>
+                    `
+                },
+                code: `// Variabel dan Tipe Data
+
+// Deklarasi dengan let (bisa diubah)
+let nama = "Budi";
+let umur = 25;
+let isPelajar = true;
+
+console.log("Nama:", nama);
+console.log("Umur:", umur);
+console.log("Status Pelajar:", isPelajar);
+
+// Mengubah nilai variabel
+nama = "Andi";
+umur = 26;
+console.log("\\nSetelah diubah:");
+console.log("Nama:", nama);
+console.log("Umur:", umur);
+
+// Deklarasi dengan const (tidak bisa diubah)
+const PI = 3.14159;
+const NAMA_APLIKASI = "Belajar JS";
+console.log("\\nKonstanta:");
+console.log("PI:", PI);
+console.log("Nama Aplikasi:", NAMA_APLIKASI);
+
+// Tipe data
+let angka = 100;          // Number
+let desimal = 99.9;       // Number
+let teks = "Hello";       // String
+let benar = true;         // Boolean
+let kosong = null;        // Null
+let belumDiisi;           // Undefined
+
+console.log("\\nTipe Data:");
+console.log(typeof angka);
+console.log(typeof teks);
+console.log(typeof benar);`
+            },
+            'javascript-3': {
+                badge: 'Javascript - Pelajaran 3',
+                title: 'Kondisi (If/Else/Switch)',
+                duration: '15 menit',
+                material: {
+                title: 'Kondisi (if / else)',
+                content: `
+                    <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                    Kondisi dalam JavaScript digunakan untuk membuat keputusan di dalam program. Bayangkan kamu sedang memilih baju — kalau hari hujan, kamu pakai jas hujan; kalau tidak, kamu pakai kaos biasa. Nah, itulah cara kerja <code>if</code> dan <code>else</code>! Program akan memeriksa suatu kondisi, lalu menjalankan kode tertentu berdasarkan hasilnya (benar atau salah).
+                    </p>
+                    <p style="line-height: 1.8; color: #666;">
+                    Contohnya: <code>if (cuaca === 'hujan') { pakaiPayung(); } else { jalanSantai(); }</code>.  
+                    Jadi, <code>if</code> digunakan untuk mengecek kondisi, dan <code>else</code> digunakan untuk menjalankan sesuatu kalau kondisi tadi tidak terpenuhi. Sederhana, kan?
+                    </p>
+                `
+                },
+                code: `// Kondisi If/Else
+let nilai = 85;
+if (nilai >= 80) {
+    console.log("Nilai A");
+}`
+            },
+            'javascript-4': {
+                badge: 'Javascript - Pelajaran 4',
+                title: 'Perulangan (Loop)',
+                duration: '15 menit',
+                material: {
+                title: 'Perulangan (Loop)',
+                content: `
+                    <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                    Perulangan digunakan ketika kita ingin menjalankan sesuatu berulang-ulang tanpa menulis kode yang sama terus. Bayangkan kamu disuruh menghitung 1 sampai 10 — daripada menulis “console.log(1)” sampai “console.log(10)”, kamu bisa pakai perulangan untuk melakukannya secara otomatis!
+                    </p>
+                    <p style="line-height: 1.8; color: #666;">
+                    Ada beberapa jenis perulangan, seperti <code>for</code> dan <code>while</code>.  
+                    Contoh: <code>for(let i = 1; i &lt;= 10; i++) { console.log(i); }</code>.  
+                    Program akan mengulang terus selama kondisi <code>i &lt;= 10</code> masih benar. Anggap saja seperti “mesin otomatis” yang bekerja sesuai jumlah putaran yang kamu tentukan.
+                    </p>
+                `
+                },
+                code: `// Loop
+for (let i = 1; i <= 5; i++) {
+    console.log("Iterasi", i);
+}`
+            },
+            'javascript-5': {
+                badge: 'Javascript - Pelajaran 5',
+                title: 'Fungsi (Function)',
+                duration: '18 menit',
+                material: {
+                title: 'Function dalam JavaScript',
+                content: `
+                    <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                    Function adalah blok kode yang dapat digunakan kembali untuk menjalankan tugas tertentu. Dengan function, kita bisa menulis satu logika sekali lalu memanggilnya berkali-kali tanpa harus menulis ulang kode yang sama. Ini membantu membuat kode lebih rapi, mudah dibaca, dan efisien. Function juga dapat menerima input (parameter) dan mengembalikan output (nilai), sehingga fleksibel digunakan dalam berbagai konteks.
+                    </p>
+                    <p style="line-height: 1.8; color: #666;">
+                    Dalam JavaScript, function bisa didefinisikan dengan beberapa cara, seperti menggunakan kata kunci <code>function</code>, <code>arrow function</code> (<code>=&gt;</code>), atau <code>function expression</code>. Function juga dapat disimpan di dalam variabel, dikirim sebagai argumen ke function lain, atau bahkan dikembalikan sebagai hasil dari function lain—fitur ini disebut sebagai <i>first-class function</i>. Konsep ini membuat JavaScript menjadi bahasa yang sangat fleksibel dan mendukung paradigma <i>functional programming</i>.
+                    </p>
+                `
+                },
+                code: `// Function
+function sapa(nama) {
+    console.log("Halo, " + nama);
+}
+sapa("Budi");`
+            },
+            'javascript-6': {
+                badge: 'Javascript - Pelajaran 6',
+                title: 'Array dan Manipulasi Data',
+                duration: '20 menit',
+                material: {
+                title: 'Array dan Manipulasi Data',
+                content: `
+                    <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                    Array adalah wadah untuk menyimpan banyak data sekaligus. Misalnya kamu punya daftar teman: “Ani”, “Budi”, “Cici”. Daripada membuat tiga variabel, kamu bisa simpan semuanya dalam satu array: <code>let teman = ['Ani', 'Budi', 'Cici'];</code>.
+                    </p>
+                    <p style="line-height: 1.8; color: #666;">
+                    Kamu bisa mengambil, menambah, atau menghapus data dari array. Contohnya:  
+                    <code>teman.push('Dedi');</code> menambah teman baru di akhir,  
+                    <code>teman.pop();</code> menghapus yang terakhir,  
+                    <code>teman[0]</code> mengambil data pertama.  
+                    Bayangkan seperti rak buku — kamu bisa menambah, mengambil, atau menukar posisi buku dengan mudah!
+                    </p>
+                `
+                },
+                code: `// Array
+let buah = ["Apel", "Jeruk", "Mangga"];
+console.log(buah);`
+            },
+            'javascript-7': {
+                badge: 'Javascript - Pelajaran 7',
+                title: 'Object Literal',
+                duration: '15 menit',
+                material: {
+                title: 'Object Literal',
+                content: `
+                    <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                    Object digunakan untuk menyimpan data yang saling berhubungan dalam satu tempat. Misalnya kamu punya data tentang seseorang: nama, umur, dan hobi. Daripada membuat banyak variabel, kamu bisa simpan semua itu dalam satu objek.
+                    </p>
+                    <p style="line-height: 1.8; color: #666;">
+                    Contoh:  
+                    <code>let siswa = { nama: 'Dina', umur: 15, hobi: 'menggambar' };</code>  
+                    Kamu bisa akses datanya dengan <code>siswa.nama</code> atau <code>siswa['umur']</code>.  
+                    Ibaratnya seperti “kartu identitas digital” — semua informasi tentang seseorang disimpan rapi dalam satu wadah.
+                    </p>
+                `
+                },
+                code: `// Object
+let mobil = {
+    merek: "Toyota",
+    warna: "Merah"
+};
+console.log(mobil);`
+            },
+            'javascript-8': {
+                badge: 'Javascript - Pelajaran 8',
+                title: 'Arrow Function & ES6',
+                duration: '12 menit',
+                material: {
+                title: 'Arrow Function dan ES6',
+                content: `
+                    <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                    Arrow Function adalah cara baru (dari versi ES6) untuk menulis function agar lebih singkat dan modern. Kalau biasanya kamu menulis <code>function sapa() { return 'Halo'; }</code>, sekarang bisa ditulis jadi <code>const sapa = () =&gt; 'Halo';</code>.
+                    </p>
+                    <p style="line-height: 1.8; color: #666;">
+                    ES6 (ECMAScript 2015) membawa banyak fitur baru di JavaScript seperti <code>let</code> dan <code>const</code>, <code>template literal</code> (pakai tanda backtick \`), dan <code>arrow function</code>.  
+                    Bayangkan seperti “versi upgrade” dari JavaScript lama — lebih ringkas, cepat ditulis, dan mudah dibaca.  
+                    Ibarat naik sepeda listrik: fungsinya sama, tapi cara kerjanya lebih efisien dan modern!
+                    </p>
+                `
+                },
+                code: `// Arrow Function
+const tambah = (a, b) => a + b;
+console.log(tambah(5, 3));`
+            },
+            'javascript-2': {
+                badge: 'Javascript - Pelajaran 2',
+                title: 'Operator dan Expresi',
+                duration: '10 menit',
+                material: {
+                    title: 'Operator dalam JavaScript',
+                    content: `
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                            Operator adalah simbol yang digunakan untuk melakukan operasi pada nilai dan variabel.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Jenis-jenis Operator</h3>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 24px; margin-bottom: 20px;">
+                            <li style="margin-bottom: 8px;"><strong>Aritmatika:</strong> +, -, *, /, %, ** (pangkat)</li>
+                            <li style="margin-bottom: 8px;"><strong>Perbandingan:</strong> ==, ===, !=, !==, >, <, >=, <=</li>
+                            <li style="margin-bottom: 8px;"><strong>Logika:</strong> && (AND), || (OR), ! (NOT)</li>
+                            <li style="margin-bottom: 8px;"><strong>Assignment:</strong> =, +=, -=, *=, /=</li>
+                        </ul>
+                    `
+                },
+                code: `// Operator dan Expresi
+
+// Operator Aritmatika
+let a = 10;
+let b = 3;
+
+console.log("Aritmatika:");
+console.log("10 + 3 =", a + b);
+console.log("10 - 3 =", a - b);
+console.log("10 * 3 =", a * b);
+console.log("10 / 3 =", a / b);
+console.log("10 % 3 =", a % b);  // Modulus (sisa bagi)
+console.log("10 ** 3 =", a ** b); // Pangkat
+
+// Operator Perbandingan
+console.log("\\nPerbandingan:");
+console.log("10 == '10':", 10 == '10');   // true (hanya nilai)
+console.log("10 === '10':", 10 === '10'); // false (nilai dan tipe)
+console.log("10 > 5:", 10 > 5);
+console.log("10 < 5:", 10 < 5);
+
+// Operator Logika
+let umur = 20;
+let punyaSIM = true;
+
+console.log("\\nLogika:");
+console.log("Dewasa dan punya SIM:", umur >= 17 && punyaSIM);
+console.log("Dewasa atau punya SIM:", umur >= 17 || punyaSIM);
+console.log("Tidak punya SIM:", !punyaSIM);
+
+// Operator Assignment
+let nilai = 10;
+nilai += 5;  // nilai = nilai + 5
+console.log("\\nSetelah += 5:", nilai);`
+            },
+            'modul1-1': {
+                badge: 'Modul 1 - Pelajaran 1',
+                title: 'Apa itu OOP?',
+                duration: '10 menit',
+                material: {
+                    title: 'Apa itu Object-Oriented Programming?',
+                    content: `
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                            Object-Oriented Programming (OOP) adalah paradigma pemrograman yang mengorganisir kode berdasarkan objek. 
+                            Objek adalah entitas yang memiliki properti (data) dan method (fungsi). OOP membantu membuat kode yang 
+                            lebih terstruktur, mudah dipahami, dan dapat digunakan kembali.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Mengapa OOP Penting?</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            OOP memberikan beberapa keuntungan dalam pengembangan software:
+                        </p>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 24px; margin-bottom: 20px;">
+                            <li style="margin-bottom: 8px;"><strong>Reusability:</strong> Kode dapat digunakan kembali melalui inheritance</li>
+                            <li style="margin-bottom: 8px;"><strong>Modularity:</strong> Program dipecah menjadi objek-objek kecil yang independen</li>
+                            <li style="margin-bottom: 8px;"><strong>Maintainability:</strong> Lebih mudah untuk menemukan dan memperbaiki bug</li>
+                            <li style="margin-bottom: 8px;"><strong>Scalability:</strong> Mudah untuk menambahkan fitur baru</li>
+                        </ul>
+                    `
+                },
+                code: `// Selamat datang di Code Playground!
+// Tulis kode JavaScript Anda di sini dan klik "Jalankan Kode"
+
+// Contoh: Membuat class sederhana
+class Mobil {
+    constructor(merek, warna) {
+        this.merek = merek;
+        this.warna = warna;
+        this.kecepatan = 0;
+    }
+
+    gas() {
+        this.kecepatan += 10;
+        console.log(\`\${this.merek} melaju dengan kecepatan \${this.kecepatan} km/jam\`);
+    }
+}
+
+const mobilSaya = new Mobil("Toyota", "Merah");
+mobilSaya.gas();
+mobilSaya.gas();`
+            },
+            'modul1-2': {
+                badge: 'Modul 1 - Pelajaran 2',
+                title: 'Prinsip-Prinsip OOP',
+                duration: '15 menit',
+                material: {
+                    title: 'Empat Pilar OOP',
+                    content: `
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                            OOP memiliki 4 pilar utama yang menjadi fondasi paradigma ini:
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">1. Encapsulation (Enkapsulasi)</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Menyembunyikan detail implementasi dan hanya menampilkan fitur yang diperlukan. Melindungi data dari akses langsung.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">2. Inheritance (Pewarisan)</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Class baru dapat mewarisi properti dan method dari class yang sudah ada.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">3. Polymorphism (Polimorfisme)</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Objek dapat memiliki banyak bentuk. Method yang sama dapat berperilaku berbeda di class yang berbeda.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">4. Abstraction (Abstraksi)</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Menyederhanakan kompleksitas dengan hanya menampilkan informasi penting.
+                        </p>
+                    `
+                },
+                code: `// Prinsip-Prinsip OOP
+
+// 1. ENCAPSULATION - Menyembunyikan detail
+class ATM {
+    #saldo = 1000000; // Private field
+    
+    cekSaldo() {
+        return this.#saldo;
+    }
+    
+    tarikTunai(jumlah) {
+        if (jumlah <= this.#saldo) {
+            this.#saldo -= jumlah;
+            console.log(\`Berhasil tarik Rp\${jumlah}\`);
+        }
+    }
+}
+
+const atm = new ATM();
+console.log("Saldo:", atm.cekSaldo());
+atm.tarikTunai(100000);
+
+// 2. INHERITANCE - Pewarisan
+class Hewan {
+    constructor(nama) {
+        this.nama = nama;
+    }
+    
+    bersuara() {
+        console.log(\`\${this.nama} membuat suara\`);
+    }
+}
+
+class Kucing extends Hewan {
+    bersuara() {
+        console.log(\`\${this.nama}: Meong!\`);
+    }
+}
+
+const kucing = new Kucing("Kitty");
+kucing.bersuara();
+
+// 3. POLYMORPHISM - Banyak bentuk
+class Burung extends Hewan {
+    bersuara() {
+        console.log(\`\${this.nama}: Cuit cuit!\`);
+    }
+}
+
+const burung = new Burung("Tweety");
+burung.bersuara();`
+            },
+            'modul2-1': {
+                badge: 'Modul 2 - Pelajaran 1',
+                title: 'Membuat Class',
+                duration: '15 menit',
+                material: {
+                    title: 'Cara Membuat Class di JavaScript',
+                    content: `
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                            Class adalah blueprint atau cetakan untuk membuat objek. Class mendefinisikan properti dan method yang akan dimiliki oleh objek.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Sintaks Dasar Class</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Untuk membuat class, gunakan keyword <code>class</code> diikuti nama class (dimulai dengan huruf kapital).
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Membuat Instance</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Gunakan keyword <code>new</code> untuk membuat instance (objek) dari class.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Perbedaan Class vs Object Literal</h3>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 24px; margin-bottom: 20px;">
+                            <li style="margin-bottom: 8px;">Class adalah template, Object adalah instance</li>
+                            <li style="margin-bottom: 8px;">Class bisa membuat banyak objek yang sama</li>
+                            <li style="margin-bottom: 8px;">Class mendukung inheritance</li>
+                        </ul>
+                    `
+                },
+                code: `// Membuat Class
+
+// Class Sederhana
+class Buku {
+    // Constructor akan dipelajari di pelajaran berikutnya
+}
+
+// Membuat instance dari class
+const bukuSaya = new Buku();
+console.log("Objek buku:", bukuSaya);
+
+// Class dengan Properti (tanpa constructor dulu)
+class Mahasiswa {
+    nama = "Belum diisi";
+    nim = "000000";
+    jurusan = "Umum";
+}
+
+const mhs1 = new Mahasiswa();
+console.log("\\nMahasiswa 1:");
+console.log("Nama:", mhs1.nama);
+console.log("NIM:", mhs1.nim);
+
+// Mengubah properti setelah dibuat
+mhs1.nama = "Budi Santoso";
+mhs1.nim = "123456";
+mhs1.jurusan = "Informatika";
+
+console.log("\\nSetelah diubah:");
+console.log("Nama:", mhs1.nama);
+console.log("NIM:", mhs1.nim);
+console.log("Jurusan:", mhs1.jurusan);
+
+// Membuat banyak instance
+class Mobil {
+    merek = "";
+    warna = "";
+}
+
+const mobil1 = new Mobil();
+mobil1.merek = "Toyota";
+mobil1.warna = "Merah";
+
+const mobil2 = new Mobil();
+mobil2.merek = "Honda";
+mobil2.warna = "Hitam";
+
+console.log("\\nMobil 1:", mobil1.merek, "-", mobil1.warna);
+console.log("Mobil 2:", mobil2.merek, "-", mobil2.warna);
+
+// Cek instance
+console.log("\\nApakah mobil1 instance dari Mobil?", mobil1 instanceof Mobil);`
+            },
+            'modul2-2': {
+                badge: 'Modul 2 - Pelajaran 2',
+                title: 'Constructor dan Properties',
+                duration: '18 menit',
+                material: {
+                    title: 'Constructor dan Properties di Class',
+                    content: `
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                            Constructor adalah method khusus yang otomatis dipanggil saat membuat instance baru dari class. 
+                            Constructor digunakan untuk menginisialisasi properti objek.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Kegunaan Constructor</h3>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 24px; margin-bottom: 20px;">
+                            <li style="margin-bottom: 8px;">Menginisialisasi properti saat objek dibuat</li>
+                            <li style="margin-bottom: 8px;">Menerima parameter untuk set nilai awal</li>
+                            <li style="margin-bottom: 8px;">Hanya ada satu constructor per class</li>
+                            <li style="margin-bottom: 8px;">Otomatis dipanggil dengan keyword <code>new</code></li>
+                        </ul>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Keyword 'this'</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            <code>this</code> mengacu pada instance objek yang sedang dibuat atau digunakan.
+                        </p>
+                    `
+                },
+                code: `// Constructor dan Properties
+
+// Class dengan Constructor
+class Buku {
+    constructor(judul, pengarang, tahun) {
+        this.judul = judul;
+        this.pengarang = pengarang;
+        this.tahun = tahun;
+        this.tersedia = true;
+    }
+}
+
+// Membuat instance dengan parameter
+const buku1 = new Buku("Harry Potter", "J.K. Rowling", 1997);
+const buku2 = new Buku("Laskar Pelangi", "Andrea Hirata", 2005);
+
+console.log("Buku 1:");
+console.log("Judul:", buku1.judul);
+console.log("Pengarang:", buku1.pengarang);
+console.log("Tahun:", buku1.tahun);
+
+console.log("\\nBuku 2:");
+console.log("Judul:", buku2.judul);
+console.log("Pengarang:", buku2.pengarang);
+
+// Class dengan Default Values
+class Produk {
+    constructor(nama, harga = 0, stok = 0) {
+        this.nama = nama;
+        this.harga = harga;
+        this.stok = stok;
+    }
+}
+
+const produk1 = new Produk("Laptop", 5000000, 10);
+const produk2 = new Produk("Mouse"); // harga dan stok = 0
+
+console.log("\\nProduk 1:", produk1.nama, "- Rp", produk1.harga);
+console.log("Produk 2:", produk2.nama, "- Rp", produk2.harga);
+
+// Class Lebih Kompleks
+class Mahasiswa {
+    constructor(nama, nim, jurusan) {
+        this.nama = nama;
+        this.nim = nim;
+        this.jurusan = jurusan;
+        this.ipk = 0;
+        this.semester = 1;
+        this.aktif = true;
+    }
+}
+
+const mhs = new Mahasiswa("Budi", "123456", "Informatika");
+mhs.ipk = 3.75;
+mhs.semester = 4;
+
+console.log("\\nMahasiswa:");
+console.log("Nama:", mhs.nama);
+console.log("NIM:", mhs.nim);
+console.log("IPK:", mhs.ipk);
+console.log("Semester:", mhs.semester);`
+            },
+            'modul2-3': {
+                badge: 'Modul 2 - Pelajaran 3',
+                title: 'Methods dan This',
+                duration: '20 menit',
+                material: {
+                    title: 'Methods dalam Class',
+                    content: `
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                            Method adalah function yang ada di dalam class. Method mendefinisikan behavior atau aksi yang bisa dilakukan objek.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Membuat Method</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Method ditulis di dalam class tanpa keyword <code>function</code>. Method bisa mengakses properti class menggunakan <code>this</code>.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Keyword 'this' dalam Method</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            <code>this</code> mengacu pada instance objek yang memanggil method tersebut. Sangat penting untuk mengakses properti dan method lain dalam class.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Jenis Method</h3>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 24px; margin-bottom: 20px;">
+                            <li style="margin-bottom: 8px;"><strong>Getter:</strong> Method untuk mendapatkan nilai</li>
+                            <li style="margin-bottom: 8px;"><strong>Setter:</strong> Method untuk mengubah nilai</li>
+                            <li style="margin-bottom: 8px;"><strong>Action:</strong> Method untuk melakukan aksi</li>
+                        </ul>
+                    `
+                },
+                code: `// Methods dan This
+
+// Class dengan Methods
+class BankAccount {
+    constructor(pemilik, saldo) {
+        this.pemilik = pemilik;
+        this.saldo = saldo;
+    }
+    
+    // Method untuk melihat saldo
+    cekSaldo() {
+        console.log(\`Saldo \${this.pemilik}: Rp\${this.saldo}\`);
+        return this.saldo;
+    }
+    
+    // Method untuk setor uang
+    setor(jumlah) {
+        this.saldo += jumlah;
+        console.log(\`Setor Rp\${jumlah}. Saldo sekarang: Rp\${this.saldo}\`);
+    }
+    
+    // Method untuk tarik uang
+    tarik(jumlah) {
+        if (jumlah <= this.saldo) {
+            this.saldo -= jumlah;
+            console.log(\`Tarik Rp\${jumlah}. Saldo sekarang: Rp\${this.saldo}\`);
+        } else {
+            console.log("Saldo tidak cukup!");
+        }
+    }
+}
+
+const rekening = new BankAccount("Budi", 1000000);
+rekening.cekSaldo();
+rekening.setor(500000);
+rekening.tarik(300000);
+rekening.cekSaldo();
+
+// Class dengan Method yang Memanggil Method Lain
+class Mobil {
+    constructor(merek, bensin) {
+        this.merek = merek;
+        this.bensin = bensin;
+        this.kecepatan = 0;
+    }
+    
+    info() {
+        console.log(\`\${this.merek} - Bensin: \${this.bensin}L, Kecepatan: \${this.kecepatan}km/h\`);
+    }
+    
+    gas() {
+        if (this.bensin > 0) {
+            this.kecepatan += 20;
+            this.bensin -= 0.5;
+            this.info(); // Memanggil method lain
+        } else {
+            console.log("Bensin habis!");
+        }
+    }
+    
+    rem() {
+        this.kecepatan = Math.max(0, this.kecepatan - 20);
+        this.info();
+    }
+    
+    isiBensin(liter) {
+        this.bensin += liter;
+        console.log(\`Isi bensin \${liter}L\`);
+    }
+}
+
+console.log("\\n--- Mobil Demo ---");
+const mobil = new Mobil("Toyota", 10);
+mobil.gas();
+mobil.gas();
+mobil.rem();
+mobil.isiBensin(5);`
+            },
+            'modul3-1': {
+                badge: 'Modul 3 - Pelajaran 1',
+                title: 'Extends dan Super',
+                duration: '18 menit',
+                material: {
+                    title: 'Inheritance dengan Extends dan Super',
+                    content: `
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                            Inheritance (pewarisan) memungkinkan class baru (child class) mewarisi properti dan method dari class yang sudah ada (parent class).
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Keyword 'extends'</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Digunakan untuk membuat class baru yang mewarisi dari class lain.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Keyword 'super'</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            <code>super()</code> memanggil constructor dari parent class. Harus dipanggil sebelum menggunakan <code>this</code> di child class.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Keuntungan Inheritance</h3>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 24px; margin-bottom: 20px;">
+                            <li style="margin-bottom: 8px;">Code reusability - tidak perlu duplikasi kode</li>
+                            <li style="margin-bottom: 8px;">Hierarki class yang jelas</li>
+                            <li style="margin-bottom: 8px;">Mudah untuk extend fungsionalitas</li>
+                        </ul>
+                    `
+                },
+                code: `// Extends dan Super
+
+// Parent Class (Superclass)
+class Kendaraan {
+    constructor(merek, tahun) {
+        this.merek = merek;
+        this.tahun = tahun;
+        this.kecepatan = 0;
+    }
+    
+    info() {
+        console.log(\`\${this.merek} (\${this.tahun})\`);
+    }
+    
+    gas() {
+        this.kecepatan += 10;
+        console.log(\`Kecepatan: \${this.kecepatan} km/h\`);
+    }
+}
+
+// Child Class yang Extends Parent
+class Mobil extends Kendaraan {
+    constructor(merek, tahun, jumlahPintu) {
+        super(merek, tahun); // Panggil constructor parent
+        this.jumlahPintu = jumlahPintu;
+    }
+    
+    infoLengkap() {
+        console.log(\`Mobil \${this.merek} \${this.tahun} dengan \${this.jumlahPintu} pintu\`);
+    }
+}
+
+// Membuat instance
+const mobil1 = new Mobil("Toyota", 2023, 4);
+mobil1.info();           // Method dari parent
+mobil1.infoLengkap();    // Method dari child
+mobil1.gas();            // Method dari parent
+
+// Child Class Lain
+class Motor extends Kendaraan {
+    constructor(merek, tahun, tipeMotor) {
+        super(merek, tahun);
+        this.tipeMotor = tipeMotor;
+    }
+    
+    wheelie() {
+        console.log(\`\${this.merek} melakukan wheelie!\`);
+    }
+}
+
+console.log("\\n--- Motor ---");
+const motor1 = new Motor("Honda", 2023, "Sport");
+motor1.info();
+motor1.gas();
+motor1.wheelie();
+
+// Hierarchi Multi-Level
+class KendaraanListrik extends Kendaraan {
+    constructor(merek, tahun, kapasitasBaterai) {
+        super(merek, tahun);
+        this.kapasitasBaterai = kapasitasBaterai;
+        this.baterai = 100;
+    }
+    
+    chargeInfo() {
+        console.log(\`Baterai: \${this.baterai}%\`);
+    }
+}
+
+class MobilListrik extends KendaraanListrik {
+    constructor(merek, tahun, kapasitasBaterai, autopilot) {
+        super(merek, tahun, kapasitasBaterai);
+        this.autopilot = autopilot;
+    }
+}
+
+console.log("\\n--- Mobil Listrik ---");
+const tesla = new MobilListrik("Tesla", 2024, 100, true);
+tesla.info();
+tesla.chargeInfo();
+console.log("Autopilot:", tesla.autopilot);`
+            },
+            'modul3-2': {
+                badge: 'Modul 3 - Pelajaran 2',
+                title: 'Method Overriding',
+                duration: '15 menit',
+                material: {
+                    title: 'Mengoverride Method dari Parent Class',
+                    content: `
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                            Method overriding adalah kemampuan child class untuk memberikan implementasi baru pada method yang sudah ada di parent class.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Cara Override Method</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Cukup buat method dengan nama yang sama di child class. Method di child akan menggantikan method parent.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Memanggil Parent Method</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Gunakan <code>super.namaMethod()</code> untuk memanggil method parent dari dalam method child.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Kapan Override Method?</h3>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 24px; margin-bottom: 20px;">
+                            <li style="margin-bottom: 8px;">Ketika child class perlu behavior yang berbeda</li>
+                            <li style="margin-bottom: 8px;">Untuk menambahkan fungsionalitas spesifik</li>
+                            <li style="margin-bottom: 8px;">Mengimplementasikan polymorphism</li>
+                        </ul>
+                    `
+                },
+                code: `// Method Overriding
+
+// Parent Class
+class Hewan {
+    constructor(nama) {
+        this.nama = nama;
+    }
+    
+    bersuara() {
+        console.log(\`\${this.nama} membuat suara\`);
+    }
+    
+    info() {
+        console.log(\`Ini adalah \${this.nama}\`);
+    }
+}
+
+// Child Class dengan Override
+class Kucing extends Hewan {
+    bersuara() {
+        // Override method parent
+        console.log(\`\${this.nama}: Meong meong!\`);
+    }
+}
+
+class Anjing extends Hewan {
+    bersuara() {
+        // Override method parent
+        console.log(\`\${this.nama}: Guk guk guk!\`);
+    }
+}
+
+// Test Override
+const kucing = new Kucing("Kitty");
+const anjing = new Anjing("Buddy");
+
+kucing.bersuara();  // Method override
+anjing.bersuara();  // Method override
+kucing.info();      // Method dari parent (tidak di-override)
+
+// Override dengan Super
+class Burung extends Hewan {
+    bersuara() {
+        super.bersuara(); // Panggil method parent dulu
+        console.log("Cuit cuit cuit!");
+    }
+}
+
+console.log("\\n--- Burung dengan Super ---");
+const burung = new Burung("Tweety");
+burung.bersuara();
+
+// Override untuk Extend Functionality
+class Karyawan {
+    constructor(nama, gaji) {
+        this.nama = nama;
+        this.gajiPokok = gaji;
+    }
+    
+    hitungGaji() {
+        return this.gajiPokok;
+    }
+    
+    info() {
+        console.log(\`\${this.nama} - Gaji: Rp\${this.hitungGaji()}\`);
+    }
+}
+
+class Manager extends Karyawan {
+    constructor(nama, gaji, tunjangan) {
+        super(nama, gaji);
+        this.tunjangan = tunjangan;
+    }
+    
+    // Override untuk menambah tunjangan
+    hitungGaji() {
+        return super.hitungGaji() + this.tunjangan;
+    }
+}
+
+console.log("\\n--- Karyawan vs Manager ---");
+const karyawan = new Karyawan("Budi", 5000000);
+const manager = new Manager("Andi", 5000000, 2000000);
+
+karyawan.info();
+manager.info();  // Gaji berbeda karena override
+
+// Polymorphism dengan Override
+const daftarHewan = [
+    new Kucing("Momo"),
+    new Anjing("Max"),
+    new Burung("Rio")
+];
+
+console.log("\\n--- Semua Hewan Bersuara ---");
+daftarHewan.forEach(hewan => {
+    hewan.bersuara(); // Method berbeda untuk setiap class
+});`
+            },
+            'modul3-3': {
+                badge: 'Modul 3 - Pelajaran 3',
+                title: 'Prototype Chain',
+                duration: '20 menit',
+                material: {
+                    title: 'Memahami Prototype Chain di JavaScript',
+                    content: `
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 20px;">
+                            Prototype chain adalah mekanisme di JavaScript di mana objek mewarisi properti dan method dari objek lain melalui prototype.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Apa itu Prototype?</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Setiap objek JavaScript memiliki properti internal [[Prototype]] yang merujuk ke objek lain. 
+                            Class syntax di ES6 sebenarnya adalah syntactic sugar untuk prototype-based inheritance.
+                        </p>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Prototype Chain</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Ketika mengakses properti objek, JavaScript akan mencarinya di:
+                        </p>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 24px; margin-bottom: 20px;">
+                            <li style="margin-bottom: 8px;">1. Objek itu sendiri</li>
+                            <li style="margin-bottom: 8px;">2. Prototype objek</li>
+                            <li style="margin-bottom: 8px;">3. Prototype dari prototype (chain)</li>
+                            <li style="margin-bottom: 8px;">4. Sampai ke Object.prototype</li>
+                        </ul>
+                        <h3 style="font-size: 20px; margin: 24px 0 12px 0; color: #333;">Mengapa Penting?</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 16px;">
+                            Memahami prototype chain membantu kita mengerti bagaimana inheritance benar-benar bekerja di JavaScript.
+                        </p>
+                    `
+                },
+                code: `// Prototype Chain
+
+// Setiap function memiliki prototype
+class Hewan {
+    constructor(nama) {
+        this.nama = nama;
+    }
+    
+    makan() {
+        console.log(\`\${this.nama} sedang makan\`);
+    }
+}
+
+class Kucing extends Hewan {
+    constructor(nama, warna) {
+        super(nama);
+        this.warna = warna;
+    }
+    
+    meow() {
+        console.log(\`\${this.nama}: Meow!\`);
+    }
+}
+
+const kucing = new Kucing("Kitty", "Orange");
+
+// Cek prototype chain
+console.log("Prototype chain:");
+console.log("kucing instanceof Kucing:", kucing instanceof Kucing);
+console.log("kucing instanceof Hewan:", kucing instanceof Hewan);
+console.log("kucing instanceof Object:", kucing instanceof Object);
+
+// Method lookup di prototype chain
+console.log("\\nMethod dari berbagai level:");
+kucing.meow();              // Method dari Kucing
+kucing.makan();             // Method dari Hewan (parent)
+console.log(kucing.toString());  // Method dari Object.prototype
+
+// Mengecek prototype
+console.log("\\nPrototype Info:");
+console.log("Constructor:", kucing.constructor.name);
+
+// Menambah method ke prototype
+Hewan.prototype.tidur = function() {
+    console.log(\`\${this.nama} sedang tidur\`);
+};
+
+console.log("\\nMethod baru dari prototype:");
+kucing.tidur();  // Method yang baru ditambahkan
+
+// Prototype chain dengan Object.create
+const hewanProto = {
+    makan() {
+        console.log(\`\${this.nama} makan\`);
+    },
+    tidur() {
+        console.log(\`\${this.nama} tidur\`);
+    }
+};
+
+const anjing = Object.create(hewanProto);
+anjing.nama = "Buddy";
+anjing.ras = "Golden Retriever";
+
+console.log("\\n--- Object.create ---");
+anjing.makan();
+console.log("Nama:", anjing.nama);
+console.log("Ras:", anjing.ras);
+
+// Property lookup
+console.log("\\n--- Property Lookup ---");
+console.log("Punya property 'nama'?", kucing.hasOwnProperty('nama'));
+console.log("Punya property 'makan'?", kucing.hasOwnProperty('makan'));
+console.log("Bisa akses 'makan'?", 'makan' in kucing);
+
+// Prototype chain visualization
+function showPrototypeChain(obj, name) {
+    console.log(\`\\n--- Prototype Chain: \${name} ---\`);
+    let current = obj;
+    let level = 0;
+    
+    while (current) {
+        console.log(\`Level \${level}:\`, current.constructor?.name || 'Object');
+        current = Object.getPrototypeOf(current);
+        level++;
+        if (level > 5) break; // Safety limit
+    }
+}
+
+showPrototypeChain(kucing, "kucing");`
+            }
+        };
+
+        // Code Examples
+        const examples = {
+            basic: `// Selamat datang di Code Playground!
+// Tulis kode JavaScript Anda di sini dan klik "Jalankan Kode"
+
+// Contoh: Membuat class sederhana
+class Mobil {
+    constructor(merek, warna) {
+        this.merek = merek;
+        this.warna = warna;
+        this.kecepatan = 0;
+    }
+
+    gas() {
+        this.kecepatan += 10;
+        console.log(\`\${this.merek} melaju dengan kecepatan \${this.kecepatan} km/jam\`);
+    }
+}
+
+const mobilSaya = new Mobil("Toyota", "Merah");
+mobilSaya.gas();
+mobilSaya.gas();`,
+
+            inheritance: `// Inheritance (Pewarisan)
+// Child class mewarisi properti dan method dari parent class
+
+class Hewan {
+    constructor(nama) {
+        this.nama = nama;
+    }
+
+    bersuara() {
+        console.log(\`\${this.nama} membuat suara\`);
+    }
+}
+
+class Kucing extends Hewan {
+    bersuara() {
+        console.log(\`\${this.nama} berkata: Meong!\`);
+    }
+}
+
+class Anjing extends Hewan {
+    bersuara() {
+        console.log(\`\${this.nama} berkata: Guk guk!\`);
+    }
+}
+
+const kucing = new Kucing("Kitty");
+const anjing = new Anjing("Buddy");
+
+kucing.bersuara();
+anjing.bersuara();`,
+
+            encapsulation: `// Encapsulation dengan Private Fields
+// Gunakan # untuk membuat field private
+
+class BankAccount {
+    #saldo; // Private field
+
+    constructor(pemilik, saldoAwal) {
+        this.pemilik = pemilik;
+        this.#saldo = saldoAwal;
+    }
+
+    getSaldo() {
+        return this.#saldo;
+    }
+
+    setor(jumlah) {
+        if (jumlah > 0) {
+            this.#saldo += jumlah;
+            console.log(\`Setor Rp\${jumlah}. Saldo sekarang: Rp\${this.#saldo}\`);
+        }
+    }
+
+    tarik(jumlah) {
+        if (jumlah > 0 && jumlah <= this.#saldo) {
+            this.#saldo -= jumlah;
+            console.log(\`Tarik Rp\${jumlah}. Saldo sekarang: Rp\${this.#saldo}\`);
+        } else {
+            console.log("Saldo tidak cukup!");
+        }
+    }
+}
+
+const akun = new BankAccount("Budi", 1000000);
+akun.setor(500000);
+akun.tarik(300000);
+console.log(\`Saldo akhir: Rp\${akun.getSaldo()}\`);`,
+
+            polymorphism: `// Polymorphism
+// Method yang sama, behavior yang berbeda
+
+class Bentuk {
+    hitungLuas() {
+        return 0;
+    }
+}
+
+class PersegiPanjang extends Bentuk {
+    constructor(panjang, lebar) {
+        super();
+        this.panjang = panjang;
+        this.lebar = lebar;
+    }
+
+    hitungLuas() {
+        return this.panjang * this.lebar;
+    }
+}
+
+class Lingkaran extends Bentuk {
+    constructor(jariJari) {
+        super();
+        this.jariJari = jariJari;
+    }
+
+    hitungLuas() {
+        return Math.PI * this.jariJari * this.jariJari;
+    }
+}
+
+const persegi = new PersegiPanjang(10, 5);
+const lingkaran = new Lingkaran(7);
+
+console.log(\`Luas persegi panjang: \${persegi.hitungLuas()}\`);
+console.log(\`Luas lingkaran: \${lingkaran.hitungLuas().toFixed(2)}\`);`,
+
+            static: `// Static Methods
+// Method yang dipanggil dari class, bukan instance
+
+class MathHelper {
+    static tambah(a, b) {
+        return a + b;
+    }
+
+    static kurang(a, b) {
+        return a - b;
+    }
+
+    static kali(a, b) {
+        return a * b;
+    }
+
+    static bagi(a, b) {
+        if (b === 0) {
+            console.log("Error: Tidak bisa dibagi dengan 0");
+            return null;
+        }
+        return a / b;
+    }
+}
+
+// Memanggil static method langsung dari class
+console.log("10 + 5 =", MathHelper.tambah(10, 5));
+console.log("10 - 5 =", MathHelper.kurang(10, 5));
+console.log("10 × 5 =", MathHelper.kali(10, 5));
+console.log("10 ÷ 5 =", MathHelper.bagi(10, 5));
+
+// Static method digunakan untuk utility functions
+// yang tidak memerlukan instance dari class`
+        };
+
+        // Toggle Module
+        function toggleModule(element) {
+            const module = element.parentElement;
+            module.classList.toggle('open');
+        }
+
+        // Toggle Sidebar for Mobile
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const hamburger = document.getElementById('hamburger');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const hamburger = document.getElementById('hamburger');
+            
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+
+        // Close sidebar when clicking on a lesson (mobile)
+        document.addEventListener('DOMContentLoaded', function() {
+            const lessonItems = document.querySelectorAll('.lesson-item');
+            lessonItems.forEach((item, index) => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all lessons
+                    lessonItems.forEach(l => l.classList.remove('active'));
+                    // Add active class to clicked lesson
+                    this.classList.add('active');
+                    
+                    // Get lesson ID based on parent module
+                    const moduleElement = this.closest('.module');
+                    const lessonIndex = Array.from(this.parentElement.children).indexOf(this);
+                    let lessonId = '';
+                    
+                    // Determine lesson ID
+                    const moduleTitleElement = moduleElement.querySelector('.module-title-text');
+                    const moduleTitle = moduleTitleElement.textContent.trim();
+                    
+                    if (moduleTitle === 'Javascript') {
+                        lessonId = 'javascript-' + (lessonIndex + 1);
+                    } else if (moduleTitle === 'Modul 1') {
+                        lessonId = 'modul1-' + (lessonIndex + 1);
+                    } else if (moduleTitle === 'Modul 2') {
+                        lessonId = 'modul2-' + (lessonIndex + 1);
+                    } else if (moduleTitle === 'Modul 3') {
+                        lessonId = 'modul3-' + (lessonIndex + 1);
+                    }
+                    
+                    // Load lesson content
+                    loadLesson(lessonId);
+                    
+                    // Close sidebar on mobile
+                    if (window.innerWidth <= 768) {
+                        closeSidebar();
+                    }
+                    
+                    // Switch to Materi tab
+                    switchTab(0);
+                });
+            });
+        });
+        
+        // Load Lesson Content
+        function loadLesson(lessonId) {
+            const lesson = lessonData[lessonId];
+            if (!lesson) {
+                console.log('Lesson data not found for:', lessonId);
+                return;
+            }
+            
+            // Update header
+            document.querySelector('.lesson-badge').textContent = lesson.badge;
+            document.querySelector('.content-title').textContent = lesson.title;
+            document.querySelector('.content-meta span').textContent = lesson.duration;
+            
+            // Update material tab
+            document.getElementById('lessonMaterialTitle').textContent = lesson.material.title;
+            document.getElementById('lessonMaterialContent').innerHTML = lesson.material.content;
+            
+            // Update code editor
+            document.getElementById('codeEditor').value = lesson.code;
+            
+            // Clear console
+            clearConsole();
+        }
+
+        // Switch Tab
+        function switchTab(index) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+
+            tabs[index].classList.add('active');
+            contents[index].classList.add('active');
+        }
+
+        // Load Example
+        function loadExample(type) {
+            const editor = document.getElementById('codeEditor');
+            editor.value = examples[type];
+            clearConsole();
+        }
+
+        // Copy Code
+        function copyCode() {
+            const editor = document.getElementById('codeEditor');
+            editor.select();
+            document.execCommand('copy');
+            
+            const btn = event.target.closest('.editor-action-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✓ Tersalin';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+            }, 2000);
+        }
+
+        // Reset Code
+        function resetCode() {
+            if (confirm('Reset kode ke contoh awal?')) {
+                loadExample('basic');
+            }
+        }
+
+        // Clear Console
+        function clearConsole() {
+            const output = document.getElementById('consoleOutput');
+            output.innerHTML = '<div class="console-empty">Tidak ada output. Jalankan kode untuk melihat hasilnya...</div>';
+        }
+
+        // Run Code
+        function runCode() {
+            const code = document.getElementById('codeEditor').value;
+            const output = document.getElementById('consoleOutput');
+            output.innerHTML = '';
+
+            // Override console.log
+            const logs = [];
+            const originalLog = console.log;
+            const originalError = console.error;
+
+            console.log = function(...args) {
+                const message = args.map(arg => {
+                    if (typeof arg === 'object') {
+                        try {
+                            return JSON.stringify(arg, null, 2);
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }
+                    return String(arg);
+                }).join(' ');
+                logs.push({ type: 'log', message });
+                originalLog.apply(console, args);
+            };
+
+            console.error = function(...args) {
+                const message = args.join(' ');
+                logs.push({ type: 'error', message });
+                originalError.apply(console, args);
+            };
+
+            try {
+                // Execute code
+                const func = new Function(code);
+                func();
+
+                // Display output
+                if (logs.length === 0) {
+                    output.innerHTML = '<div class="console-line">Kode berhasil dijalankan (tidak ada output)</div>';
+                } else {
+                    logs.forEach(log => {
+                        const line = document.createElement('div');
+                        line.className = log.type === 'error' ? 'console-error' : 'console-line';
+                        line.textContent = log.message;
+                        output.appendChild(line);
+                    });
+                }
+            } catch (error) {
+                const errorLine = document.createElement('div');
+                errorLine.className = 'console-error';
+                errorLine.textContent = `Error: ${error.message}`;
+                output.appendChild(errorLine);
+            } finally {
+                // Restore console
+                console.log = originalLog;
+                console.error = originalError;
+            }
+        }
+    </script>
+</body>
+</html>
